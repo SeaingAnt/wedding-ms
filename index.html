@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Eleonora & Antonio | 21.06.2027</title>
+    <meta
+      name="description"
+      content="Wedding celebration page for Eleonora and Antonio with details, menu, gallery, and RSVP."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <button id="language-toggle" class="language-toggle" type="button" aria-label="Switch language">
+        IT / EN
+      </button>
+    </header>
+
+    <main>
+      <section id="hero" class="hero section">
+        <img
+          src="assets/images/eucalyptus-corner.svg"
+          alt=""
+          class="leaf leaf-top"
+          data-parallax="0.15"
+          aria-hidden="true"
+        />
+        <img
+          src="assets/images/eucalyptus-corner.svg"
+          alt=""
+          class="leaf leaf-bottom"
+          data-parallax="0.2"
+          aria-hidden="true"
+        />
+        <div class="hero-wash" aria-hidden="true"></div>
+        <div class="hero-content reveal">
+          <p class="eyebrow" data-i18n="hero.kicker">Welcome to Our Beginning</p>
+          <h1>ELEONORA &amp; ANTONIO</h1>
+          <p class="hero-date">21.06.2027</p>
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            A day of love, beauty, and celebration.
+          </p>
+          <a href="#details" class="ghost-link" data-i18n="hero.scrollCta">Scroll for details</a>
+        </div>
+      </section>
+
+      <section id="details" class="details section">
+        <div class="section-inner">
+          <p class="eyebrow reveal" data-i18n="details.kicker">When &amp; Where</p>
+          <div class="details-grid">
+            <article class="detail-card reveal">
+              <h2 data-i18n="details.ceremonyTitle">Ceremony</h2>
+              <p class="detail-venue" data-i18n="details.ceremonyVenue">Abbazia di San Giuliano</p>
+              <p data-i18n="details.ceremonyAddress">Via degli Ulivi 14, 56017 Pisa (PI)</p>
+              <p class="detail-time" data-i18n="details.ceremonyTime">Starts at 16:00</p>
+            </article>
+
+            <div class="divider-wrap" aria-hidden="true">
+              <img src="assets/images/eucalyptus-sprig.svg" alt="" class="divider-sprig" />
+            </div>
+
+            <article class="detail-card reveal">
+              <h2 data-i18n="details.receptionTitle">Reception</h2>
+              <p class="detail-venue" data-i18n="details.receptionVenue">Tenuta La Quercia</p>
+              <p data-i18n="details.receptionAddress">Strada del Vino 9, 56040 Fauglia (PI)</p>
+              <ul class="timeline">
+                <li data-i18n="details.timelineCocktail">18:00 - Cocktail hour in the garden</li>
+                <li data-i18n="details.timelineDinner">20:00 - Dinner and toasts</li>
+              </ul>
+            </article>
+          </div>
+          <p class="map-link-wrap reveal">
+            <a
+              href="https://maps.google.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="map-link"
+              data-i18n="details.map"
+              >Open map directions</a
+            >
+          </p>
+        </div>
+      </section>
+
+      <section id="menu" class="menu section">
+        <div class="watercolor-blot top" aria-hidden="true"></div>
+        <div class="watercolor-blot bottom" aria-hidden="true"></div>
+
+        <div class="section-inner">
+          <h2 class="menu-title reveal" data-i18n="menu.title">Menu</h2>
+          <div class="menu-list reveal" id="menu-list"></div>
+
+          <form id="dietary-form" class="mini-form reveal" novalidate>
+            <h3 data-i18n="menu.formTitle">Dietary Notes</h3>
+            <label for="dietary-name" data-i18n="menu.formName">Your name</label>
+            <input id="dietary-name" name="name" type="text" required />
+
+            <label for="dietary-notes" data-i18n="menu.formNotes">Allergies or restrictions</label>
+            <textarea id="dietary-notes" name="notes" rows="3" required></textarea>
+
+            <button type="submit" class="wash-button" data-i18n="menu.formSubmit">Send preferences</button>
+            <p class="form-feedback" id="dietary-feedback" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <section id="gallery" class="gallery section">
+        <div class="section-inner">
+          <p class="eyebrow reveal" data-i18n="gallery.kicker">Capture the Love</p>
+          <h2 class="reveal" data-i18n="gallery.title">Share your favorite moments</h2>
+          <p class="gallery-intro reveal" data-i18n="gallery.subtitle">
+            Add your photos and enjoy the story of the day together.
+          </p>
+          <button id="upload-trigger" class="olive-button reveal" type="button" data-i18n="gallery.uploadCta">
+            Upload Your Photos
+          </button>
+          <div id="gallery-grid" class="masonry reveal" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="rsvp" class="rsvp section">
+        <div class="section-inner narrow">
+          <p class="eyebrow reveal" data-i18n="rsvp.kicker">Join the Celebration</p>
+          <h2 class="reveal" data-i18n="rsvp.title">RSVP</h2>
+
+          <form id="rsvp-form" class="rsvp-form reveal" novalidate>
+            <label for="rsvp-name" data-i18n="rsvp.name">Your name</label>
+            <input id="rsvp-name" name="name" type="text" required />
+
+            <label for="rsvp-attendance" data-i18n="rsvp.attendance">Will you attend?</label>
+            <select id="rsvp-attendance" name="attendance" required>
+              <option value="" data-i18n="rsvp.selectPlaceholder">Select an option</option>
+              <option value="yes" data-i18n="rsvp.yes">Yes, with joy</option>
+              <option value="no" data-i18n="rsvp.no">Sadly, I cannot attend</option>
+            </select>
+
+            <label for="rsvp-song" data-i18n="rsvp.song">Song request for the dance floor</label>
+            <input id="rsvp-song" name="song" type="text" required />
+
+            <button type="submit" class="wash-button" data-i18n="rsvp.submit">Send RSVP</button>
+            <p class="form-feedback" id="rsvp-feedback" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <div id="upload-modal" class="upload-modal" role="dialog" aria-modal="true" aria-labelledby="upload-title" hidden>
+      <div class="upload-panel">
+        <button id="close-upload" class="close-modal" type="button" aria-label="Close upload portal">
+          &times;
+        </button>
+        <h3 id="upload-title" data-i18n="gallery.portalTitle">Guest Upload Portal</h3>
+        <p data-i18n="gallery.portalSubtitle">Drop images here or choose files from your phone.</p>
+        <label for="file-input" class="dropzone" id="dropzone">
+          <input id="file-input" type="file" accept="image/*" multiple />
+          <span data-i18n="gallery.portalHint">Tap to select photos or drag and drop</span>
+        </label>
+        <p class="form-feedback" id="upload-feedback" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>
