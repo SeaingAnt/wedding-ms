@@ -6,47 +6,57 @@ const dictionary = {
   it: {
     "hero.kicker": "Benvenuti al nostro inizio",
     "hero.subtitle": "Un giorno di amore, bellezza e festa.",
-    "hero.scrollCta": "Scorri per i dettagli",
+    "hero.scrollCta": "Programma",
+    "hero.guide": "Esplora Cagliari",
 
-    "details.kicker": "Quando e dove",
+    "details.kicker": "Programma della giornata",
     "details.ceremonyTitle": "Cerimonia",
-    "details.ceremonyVenue": "Abbazia di San Giuliano",
-    "details.ceremonyAddress": "Via degli Ulivi 14, 56017 Pisa (PI)",
+    "details.ceremonyVenue": "Comune di Cagliari – Palazzo Civico",
     "details.ceremonyTime": "Inizio alle 16:00",
+    "details.ceremonyMap": "Indicazioni per il Comune",
     "details.receptionTitle": "Ricevimento",
-    "details.receptionVenue": "Tenuta La Quercia",
-    "details.receptionAddress": "Strada del Vino 9, 56040 Fauglia (PI)",
+    "details.receptionAddress": "Via Paracelso snc, Cagliari (prolungamento di Via Parigi)",
     "details.timelineCocktail": "18:00 - Aperitivo in giardino",
     "details.timelineDinner": "20:00 - Cena e brindisi",
-    "details.map": "Apri indicazioni su mappa",
+    "details.receptionMap": "Indicazioni per il ricevimento",
 
     "menu.title": "Menu",
-    "menu.formTitle": "Note alimentari",
-    "menu.formName": "Il tuo nome",
-    "menu.formNotes": "Allergie o preferenze",
-    "menu.formSubmit": "Invia preferenze",
 
-    "gallery.kicker": "Racconta l'amore",
+    "gallery.button": "Foto",
+    "gallery.close": "Chiudi",
     "gallery.title": "Condividi i tuoi momenti preferiti",
-    "gallery.subtitle": "Aggiungi le tue foto e vivi la storia del giorno insieme a noi.",
-    "gallery.uploadCta": "Carica le tue foto",
-    "gallery.portalTitle": "Portale upload invitati",
-    "gallery.portalSubtitle": "Trascina le immagini qui oppure selezionale dal telefono.",
-    "gallery.portalHint": "Tocca per selezionare o trascina le foto",
+    "gallery.portalHint": "Scegli le foto o trascinale qui",
 
-    "rsvp.kicker": "Unisciti alla festa",
-    "rsvp.title": "RSVP",
+    "dietary.title": "Allergie e intolleranze",
+    "dietary.notes": "Allergeni o altre esigenze alimentari",
+    "dietary.submit": "Invia segnalazione",
+
+    "rsvp.title": "Conferma di partecipazione",
     "rsvp.name": "Il tuo nome",
     "rsvp.attendance": "Parteciperai?",
     "rsvp.selectPlaceholder": "Seleziona un'opzione",
     "rsvp.yes": "Sì, con gioia",
     "rsvp.no": "Con dispiacere non potrò esserci",
-    "rsvp.song": "Richiesta canzone per la pista",
-    "rsvp.submit": "Invia RSVP",
+    "rsvp.song": "Quale canzone vorresti ballare?",
+    "rsvp.submit": "Invia risposta",
 
-    dietarySuccess: "Grazie. Abbiamo registrato le tue note alimentari (anteprima locale).",
+    "travel.kicker": "Esplora",
+    "hotel.title": "Dove dormire",
+    "hotel.pending": "Presto troverai qui i nostri consigli per il soggiorno. Per ora, sulla mappa abbiamo indicato il Municipio di Cagliari.",
+    "hotel.intro": "Ecco gli hotel che ti suggeriamo a Cagliari. I numeri sulla mappa corrispondono a quelli dell’elenco.",
+    "hotel.website": "Sito dell’hotel",
+    "travel.places": "Cosa vedere",
+    "travel.bastione": "Passeggia tra i vicoli di Castello e fermati sulla terrazza al tramonto per ammirare i tetti della città e il porto.",
+    "travel.poetto": "Inizia la giornata con un tuffo e poi prenditi un caffè in uno dei chioschi sul lungomare.",
+    "travel.molentargius": "Segui i sentieri lungo le vecchie saline e cerca i fenicotteri rosa nelle acque basse degli stagni.",
+    "travel.food": "Cosa assaggiare",
+    "travel.fregula": "Piccole sfere di semola tostata, cotte nel brodo di pesce con le arselle.",
+    "travel.culurgiones": "Li riconosci dalla chiusura a spiga. Il ripieno è di patate, pecorino e menta fresca.",
+    "travel.seadas": "Lascia un po’ di spazio per una seada calda, con la sfoglia croccante, il cuore di formaggio fresco e un filo di miele.",
+
+    dietarySuccess: "Anteprima locale. La segnalazione non è stata inviata.",
     dietaryError: "Inserisci nome e note alimentari.",
-    rsvpSuccess: "Grazie! RSVP registrato in anteprima locale.",
+    rsvpSuccess: "Anteprima locale. La risposta non è stata inviata.",
     rsvpError: "Compila tutti i campi RSVP.",
     uploadDone: "Foto aggiunte alla galleria in anteprima locale.",
     uploadEmpty: "Seleziona almeno una foto valida.",
@@ -54,36 +64,32 @@ const dictionary = {
   en: {
     "hero.kicker": "Welcome to Our Beginning",
     "hero.subtitle": "A day of love, beauty, and celebration.",
-    "hero.scrollCta": "Scroll for details",
+    "hero.scrollCta": "Schedule",
+    "hero.guide": "Explore Cagliari",
 
-    "details.kicker": "When & Where",
+    "details.kicker": "Wedding schedule",
     "details.ceremonyTitle": "Ceremony",
-    "details.ceremonyVenue": "Abbazia di San Giuliano",
-    "details.ceremonyAddress": "Via degli Ulivi 14, 56017 Pisa (PI)",
+    "details.ceremonyVenue": "Cagliari Town Hall – Palazzo Civico",
     "details.ceremonyTime": "Starts at 16:00",
+    "details.ceremonyMap": "Directions to Town Hall",
     "details.receptionTitle": "Reception",
-    "details.receptionVenue": "Tenuta La Quercia",
-    "details.receptionAddress": "Strada del Vino 9, 56040 Fauglia (PI)",
+    "details.receptionAddress": "Via Paracelso, Cagliari (continuation of Via Parigi)",
     "details.timelineCocktail": "18:00 - Cocktail hour in the garden",
     "details.timelineDinner": "20:00 - Dinner and toasts",
-    "details.map": "Open map directions",
+    "details.receptionMap": "Directions to the reception",
 
     "menu.title": "Menu",
-    "menu.formTitle": "Dietary Notes",
-    "menu.formName": "Your name",
-    "menu.formNotes": "Allergies or restrictions",
-    "menu.formSubmit": "Send preferences",
 
-    "gallery.kicker": "Capture the Love",
+    "gallery.button": "Photos",
+    "gallery.close": "Close",
     "gallery.title": "Share your favorite moments",
-    "gallery.subtitle": "Add your photos and enjoy the story of the day together.",
-    "gallery.uploadCta": "Upload Your Photos",
-    "gallery.portalTitle": "Guest Upload Portal",
-    "gallery.portalSubtitle": "Drop images here or choose files from your phone.",
     "gallery.portalHint": "Tap to select photos or drag and drop",
 
-    "rsvp.kicker": "Join the Celebration",
-    "rsvp.title": "RSVP",
+    "dietary.title": "Food allergies",
+    "dietary.notes": "Allergens or other dietary needs",
+    "dietary.submit": "Send dietary notes",
+
+    "rsvp.title": "Confirm your attendance",
     "rsvp.name": "Your name",
     "rsvp.attendance": "Will you attend?",
     "rsvp.selectPlaceholder": "Select an option",
@@ -92,9 +98,23 @@ const dictionary = {
     "rsvp.song": "Song request for the dance floor",
     "rsvp.submit": "Send RSVP",
 
-    dietarySuccess: "Thank you. Your dietary notes are saved locally (preview mode).",
+    "travel.kicker": "Explore",
+    "hotel.title": "Where to stay",
+    "hotel.pending": "We’ll share our hotel suggestions here soon. For now, the map shows Cagliari Town Hall.",
+    "hotel.intro": "Here are our hotel suggestions in Cagliari. The numbers on the map match the list below.",
+    "hotel.website": "Hotel website",
+    "travel.places": "Places to see",
+    "travel.bastione": "Wander through the lanes of Castello, then watch the sun set over the rooftops and harbour from the terrace.",
+    "travel.poetto": "Start the day with a swim, then stop for coffee at one of the kiosks along the promenade.",
+    "travel.molentargius": "Follow the paths along the old salt pans and look for pink flamingos in the shallow water.",
+    "travel.food": "Sardinian dishes to try",
+    "travel.fregula": "Tiny pearls of toasted semolina pasta cooked with clams in a rich fish broth.",
+    "travel.culurgiones": "Look for the little braid along the edge of each pasta pocket. Inside are potatoes, pecorino and fresh mint.",
+    "travel.seadas": "Save room for a warm, crisp pastry filled with fresh cheese and drizzled with honey.",
+
+    dietarySuccess: "Preview only. Your dietary notes have not been sent.",
     dietaryError: "Please enter your name and dietary notes.",
-    rsvpSuccess: "Thank you! RSVP saved locally in preview mode.",
+    rsvpSuccess: "Preview only. Your reply has not been sent.",
     rsvpError: "Please complete all RSVP fields.",
     uploadDone: "Photos added to the local preview gallery.",
     uploadEmpty: "Please select at least one valid photo.",
@@ -285,6 +305,106 @@ function setupReveal() {
   items.forEach((item) => observer.observe(item));
 }
 
+function externalLink(url, label) {
+  const link = document.createElement("a");
+  link.href = url;
+  link.textContent = label;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  return link;
+}
+
+function setupHotels() {
+  const list = document.getElementById("hotel-list");
+  const entries = (typeof hotels === "undefined" ? [] : hotels).filter(({ name, coordinates }) => {
+    if (!name?.trim() || !Array.isArray(coordinates) || coordinates.length !== 2) return false;
+    const [lat, lng] = coordinates;
+    return coordinates.every(Number.isFinite) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180;
+  });
+
+  if (entries.length) {
+    list.hidden = false;
+    document.getElementById("town-hall").hidden = true;
+    document.getElementById("hotel-intro").dataset.i18n = "hotel.intro";
+  }
+
+  const locations = entries.map(({ name, address, coordinates, website }, index) => {
+    const row = document.createElement("li");
+    const title = document.createElement("h4");
+    const number = document.createElement("span");
+    number.className = "hotel-number";
+    number.textContent = index + 1;
+    title.append(number, name);
+    row.append(title);
+    if (address) {
+      const street = document.createElement("p");
+      street.textContent = address;
+      row.append(street);
+    }
+
+    const mapsUrl = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(coordinates.join(","));
+    row.append(externalLink(mapsUrl, "Google Maps"));
+    if (/^https?:\/\//i.test(website)) {
+      const link = externalLink(website, name);
+      link.dataset.i18n = "hotel.website";
+      row.append(link);
+    }
+    list.append(row);
+    return { title, name, coordinates, mapsUrl };
+  });
+
+  // Keep the list and directions usable even if Leaflet is unavailable.
+  if (window.L) renderHotelMap(locations);
+}
+
+function renderHotelMap(locations) {
+  const container = document.getElementById("hotel-map");
+  container.hidden = false;
+  const map = L.map(container, { scrollWheelZoom: false, maxBoundsViscosity: 1 });
+  const attribution = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
+
+  // Local files cannot send the HTTP referrer required by the live tile service.
+  if (window.location.protocol === "file:") {
+    const area = L.latLngBounds([39.164141, 9.052734], [39.266284, 9.228516]);
+    map.setMinZoom(12).setMaxZoom(16).setMaxBounds(area);
+    map.attributionControl.setPrefix(false);
+    L.imageOverlay("assets/images/cagliari-map.svg", area, {
+      attribution: '<a href="https://openfreemap.org/">OpenFreeMap</a> · ' +
+        '<a href="https://openmaptiles.org/">&copy; OpenMapTiles</a> · ' + attribution,
+    }).addTo(map);
+  } else {
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution }).addTo(map);
+  }
+
+  if (!locations.length) {
+    const townHall = [39.215333, 9.110556];
+    map.setView(townHall, 15);
+    L.circleMarker(townHall, {
+      radius: 8, color: "white", weight: 3, fillColor: "#485f50", fillOpacity: 1,
+    }).addTo(map).bindTooltip("Palazzo Civico", { permanent: true, direction: "top" });
+    return;
+  }
+
+  const bounds = locations.map((hotel) => hotel.coordinates);
+  const showAll = () => map.fitBounds(bounds, { padding: [32, 32], maxZoom: 16 });
+  showAll();
+  map.on("resize", showAll);
+  locations.forEach(({ title, name, coordinates, mapsUrl }, index) => {
+    const icon = L.divIcon({ className: "hotel-number", html: String(index + 1), iconSize: [32, 32] });
+    const marker = L.marker(coordinates, { icon, title: name }).addTo(map);
+    marker.bindPopup(externalLink(mapsUrl, name));
+
+    const link = document.createElement("a");
+    link.href = "#hotel-map";
+    link.append(...title.childNodes);
+    link.addEventListener("click", () => {
+      map.panTo(coordinates, { animate: false });
+      marker.openPopup();
+    });
+    title.append(link);
+  });
+}
+
 function setupForms() {
   const dietaryForm = document.getElementById("dietary-form");
   const dietaryFeedback = document.getElementById("dietary-feedback");
@@ -324,7 +444,7 @@ function setupForms() {
 }
 
 function setupUploadPortal() {
-  const modal = document.getElementById("upload-modal");
+  const modal = document.getElementById("gallery");
   const open = document.getElementById("upload-trigger");
   const close = document.getElementById("close-upload");
   const dropzone = document.getElementById("dropzone");
@@ -332,30 +452,13 @@ function setupUploadPortal() {
   const feedback = document.getElementById("upload-feedback");
   const gallery = document.getElementById("gallery-grid");
 
-  const closeModal = () => {
-    modal.hidden = true;
-    document.body.style.overflow = "";
-  };
-
-  const openModal = () => {
-    modal.hidden = false;
-    document.body.style.overflow = "hidden";
+  open.addEventListener("click", () => {
     feedback.textContent = "";
-  };
-
-  open.addEventListener("click", openModal);
-  close.addEventListener("click", closeModal);
-
-  modal.addEventListener("click", (event) => {
-    if (event.target === modal) {
-      closeModal();
-    }
+    modal.showModal();
   });
-
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && !modal.hidden) {
-      closeModal();
-    }
+  close.addEventListener("click", () => modal.close());
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) modal.close();
   });
 
   function appendFiles(fileList) {
@@ -407,6 +510,7 @@ function setupUploadPortal() {
 }
 
 function init() {
+  setupHotels();
   applyTranslations();
   renderInitialGallery();
   setupLanguageToggle();
