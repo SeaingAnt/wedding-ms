@@ -1,271 +1,437 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Eleonora & Antonio | 21.06.2027</title>
-    <meta
-      name="description"
-      content="RSVP for Eleonora and Antonio’s wedding, share dietary needs and explore the schedule, menu and guide to Cagliari."
-    />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="assets/css/styles.css" />
-  </head>
-  <body>
-    <header class="site-header">
-      <button id="upload-trigger" class="photo-button" type="button" aria-haspopup="dialog" aria-controls="gallery">
-        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-          <path d="M3 6.5h4L9 4h6l2 2.5h4a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1Z" />
-          <circle cx="12" cy="13" r="4" />
-        </svg>
-        <span data-i18n="gallery.button">Photos</span>
-      </button>
-      <button id="language-toggle" class="language-toggle" type="button" aria-label="Switch language">
-        IT / EN
-      </button>
-    </header>
 
-    <main>
-      <section id="hero" class="hero section">
-        <img
-          src="assets/images/eucalyptus-corner.svg"
-          alt=""
-          class="leaf leaf-top"
-          data-parallax="0.15"
-          aria-hidden="true"
-        />
-        <img
-          src="assets/images/eucalyptus-corner.svg"
-          alt=""
-          class="leaf leaf-bottom"
-          data-parallax="0.2"
-          aria-hidden="true"
-        />
-        <div class="hero-wash" aria-hidden="true"></div>
-        <div class="hero-content reveal">
-          <p class="eyebrow" data-i18n="hero.kicker">Welcome to Our Beginning</p>
-          <h1>ELEONORA &amp; ANTONIO</h1>
-          <p class="hero-date">21.06.2027</p>
-          <p class="hero-subtitle" data-i18n="hero.subtitle">
-            A day of love, beauty, and celebration.
-          </p>
-          <div class="hero-links">
-            <a href="#rsvp" class="ghost-link">RSVP</a>
-            <a href="#details" class="ghost-link" data-i18n="hero.scrollCta">Schedule</a>
-            <a href="#menu" class="ghost-link" data-i18n="menu.title">Menu</a>
-            <a href="#cagliari" class="ghost-link" data-i18n="hero.guide">Explore Cagliari</a>
-          </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eleonora & Antonio | 21.06.2027</title>
+  <meta name="description"
+    content="RSVP for Eleonora and Antonio’s wedding, share dietary needs and find the schedule, dress code and travel tips for Cagliari." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <button id="upload-trigger" class="photo-button" type="button" aria-haspopup="dialog" aria-controls="gallery">
+      <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"
+        aria-hidden="true">
+        <path d="M3 6.5h4L9 4h6l2 2.5h4a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1Z" />
+        <circle cx="12" cy="13" r="4" />
+      </svg>
+      <span data-i18n="gallery.button">Photos</span>
+    </button>
+    <button id="language-toggle" class="language-toggle" type="button" aria-label="Switch language">
+      IT / EN
+    </button>
+  </header>
+
+  <main>
+    <section id="hero" class="hero section">
+      <img src="assets/images/eucalyptus.webp" width="887" height="1774" alt="" class="leaf leaf-top" data-parallax="0.15"
+        aria-hidden="true" />
+      <img src="assets/images/eucalyptus.webp" width="887" height="1774" alt="" class="leaf leaf-bottom" data-parallax="-0.1"
+        aria-hidden="true" />
+      <div class="hero-wash" aria-hidden="true"></div>
+      <div class="hero-content reveal">
+        <p class="eyebrow" data-i18n="hero.kicker">Welcome to Our Beginning</p>
+        <h1>ELEONORA &amp; ANTONIO</h1>
+        <p class="hero-date">21.06.2027</p>
+        <p class="hero-subtitle" data-i18n="hero.subtitle">
+          A day of love, beauty, and celebration.
+        </p>
+        <div class="hero-links">
+          <a href="#rsvp" class="ghost-link">RSVP</a>
+          <a href="#details" class="ghost-link" data-i18n="hero.scrollCta">Schedule</a>
+          <a href="#dress-code" class="ghost-link">Dress code</a>
+          <a href="#menu" class="ghost-link" data-i18n="menu.title">Menu</a>
+          <a href="#cagliari" class="ghost-link" data-i18n="hero.guide">Cagliari guide</a>
+          <a href="#contatti" class="ghost-link" data-i18n="contacts.link">Contacts</a>
         </div>
-      </section>
-
-      <section id="rsvp" class="rsvp section">
-        <div class="section-inner response-grid">
-          <form id="rsvp-form" class="response-form reveal" aria-labelledby="rsvp-title" novalidate>
-            <h2 id="rsvp-title" data-i18n="rsvp.title">Confirm your attendance</h2>
-            <label for="rsvp-name" data-i18n="rsvp.name">Your name</label>
-            <input id="rsvp-name" name="name" type="text" required />
-
-            <label for="rsvp-attendance" data-i18n="rsvp.attendance">Will you attend?</label>
-            <select id="rsvp-attendance" name="attendance" required>
-              <option value="" data-i18n="rsvp.selectPlaceholder">Select an option</option>
-              <option value="yes" data-i18n="rsvp.yes">Yes, with joy</option>
-              <option value="no" data-i18n="rsvp.no">Sadly, I cannot attend</option>
-            </select>
-
-            <label for="rsvp-song" data-i18n="rsvp.song">Song request for the dance floor</label>
-            <input id="rsvp-song" name="song" type="text" required />
-
-            <button type="submit" class="wash-button" data-i18n="rsvp.submit">Send RSVP</button>
-            <p class="form-feedback" id="rsvp-feedback" aria-live="polite"></p>
-          </form>
-
-          <form id="dietary-form" class="response-form reveal" aria-labelledby="dietary-title" novalidate>
-            <h2 id="dietary-title" data-i18n="dietary.title">Food allergies</h2>
-            <label for="dietary-name" data-i18n="rsvp.name">Your name</label>
-            <input id="dietary-name" name="name" type="text" required />
-
-            <label for="dietary-notes" data-i18n="dietary.notes">Allergens or other dietary needs</label>
-            <textarea id="dietary-notes" name="notes" rows="4" required></textarea>
-
-            <button type="submit" class="wash-button" data-i18n="dietary.submit">Send dietary notes</button>
-            <p class="form-feedback" id="dietary-feedback" aria-live="polite"></p>
-          </form>
-        </div>
-      </section>
-
-      <section id="details" class="details section">
-        <div class="section-inner">
-          <p class="eyebrow reveal" data-i18n="details.kicker">Wedding schedule</p>
-          <div class="details-grid">
-            <article class="detail-card reveal">
-              <h2 data-i18n="details.ceremonyTitle">Ceremony</h2>
-              <p class="detail-venue" data-i18n="details.ceremonyVenue">Cagliari Town Hall – Palazzo Civico</p>
-              <p>Via Roma, 145, Cagliari</p>
-              <p class="detail-time" data-i18n="details.ceremonyTime">Starts at 16:00</p>
-              <a
-                class="map-link"
-                href="https://www.google.com/maps/dir/?api=1&amp;destination=Palazzo+Civico%2C+Via+Roma+145%2C+Cagliari%2C+Italy"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span data-i18n="details.ceremonyMap">Directions to Town Hall</span> <span aria-hidden="true">↗</span>
-              </a>
-            </article>
-
-            <div class="divider-wrap" aria-hidden="true">
-              <img src="assets/images/eucalyptus-sprig.svg" alt="" class="divider-sprig" />
-            </div>
-
-            <article class="detail-card reveal">
-              <h2 data-i18n="details.receptionTitle">Reception</h2>
-              <p class="detail-venue">Convento di San Giuseppe</p>
-              <p data-i18n="details.receptionAddress">Via Paracelso, Cagliari (continuation of Via Parigi)</p>
-              <ul class="timeline">
-                <li data-i18n="details.timelineCocktail">18:00 - Cocktail hour in the garden</li>
-                <li data-i18n="details.timelineDinner">20:00 - Dinner and toasts</li>
-              </ul>
-              <a
-                class="map-link"
-                href="https://www.google.com/maps/dir/?api=1&amp;destination=Convento+San+Giuseppe%2C+Via+Paracelso%2C+Cagliari%2C+Italy"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span data-i18n="details.receptionMap">Directions to the reception</span> <span aria-hidden="true">↗</span>
-              </a>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section id="menu" class="menu section">
-        <div class="watercolor-blot top" aria-hidden="true"></div>
-        <div class="watercolor-blot bottom" aria-hidden="true"></div>
-
-        <div class="section-inner">
-          <h2 class="menu-title reveal" data-i18n="menu.title">Menu</h2>
-          <div class="menu-list reveal" id="menu-list"></div>
-        </div>
-      </section>
-
-      <section id="cagliari" class="travel section" aria-labelledby="travel-title">
-        <div class="section-inner">
-          <div class="travel-intro">
-            <header class="travel-heading reveal">
-              <p class="eyebrow" data-i18n="travel.kicker">Explore</p>
-              <h2 id="travel-title">Cagliari</h2>
-              <img src="assets/images/cagliari.webp" width="1774" height="887" alt="" loading="lazy" />
-            </header>
-
-            <div class="hotel-guide reveal">
-              <h3 id="hotel-title" data-i18n="hotel.title">Where to stay</h3>
-              <p id="hotel-intro" data-i18n="hotel.pending">
-                We’ll share our hotel suggestions here soon. For now, the map shows Cagliari Town Hall.
-              </p>
-              <div id="hotel-map" class="hotel-map" role="region" aria-labelledby="hotel-title" hidden></div>
-              <div id="town-hall">
-                <a href="https://www.google.com/maps/search/?api=1&amp;query=Palazzo+Civico%2C+Via+Roma+145%2C+Cagliari"
-                   target="_blank" rel="noopener noreferrer">Palazzo Civico · Via Roma, 145 <span aria-hidden="true">↗</span></a>
-              </div>
-            </div>
-          </div>
-          <ol id="hotel-list" class="hotel-list" aria-labelledby="hotel-title" hidden></ol>
-
-          <div class="travel-lists">
-            <div class="reveal">
-              <h3>
-                <svg viewBox="0 0 32 32" aria-hidden="true">
-                  <path d="M16 29S6 19 6 12a10 10 0 0 1 20 0c0 7-10 17-10 17Z" />
-                  <circle cx="16" cy="12" r="4" />
-                </svg>
-                <span data-i18n="travel.places">Places to see</span>
-              </h3>
-              <ul>
-                <li>
-                  <h4>
-                    <a href="https://www.google.com/maps/search/?api=1&amp;query=Bastione+di+Saint+Remy%2C+Cagliari%2C+Italy"
-                      target="_blank" rel="noopener noreferrer">Bastione di Saint Remy <span aria-hidden="true">↗</span></a>
-                  </h4>
-                  <p data-i18n="travel.bastione">
-                    Wander through the lanes of Castello, then watch the sun set over the rooftops and harbour from the terrace.
-                  </p>
-                </li>
-                <li>
-                  <h4>
-                    <a href="https://www.google.com/maps/search/?api=1&amp;query=Spiaggia+del+Poetto%2C+Cagliari%2C+Italy"
-                      target="_blank" rel="noopener noreferrer">Spiaggia del Poetto <span aria-hidden="true">↗</span></a>
-                  </h4>
-                  <p data-i18n="travel.poetto">
-                    Start the day with a swim, then stop for coffee at one of the kiosks along the promenade.
-                  </p>
-                </li>
-                <li>
-                  <h4>
-                    <a href="https://www.google.com/maps/search/?api=1&amp;query=Parco+Naturale+Molentargius+Saline%2C+Cagliari%2C+Italy"
-                      target="_blank" rel="noopener noreferrer">Parco di Molentargius <span aria-hidden="true">↗</span></a>
-                  </h4>
-                  <p data-i18n="travel.molentargius">
-                    Follow the paths along the old salt pans and look for pink flamingos in the shallow water.
-                  </p>
-                </li>
-              </ul>
-            </div>
-
-            <div class="reveal">
-              <h3>
-                <svg viewBox="0 0 32 32" aria-hidden="true">
-                  <path d="M5 3v8a5 5 0 0 0 10 0V3m-5 0v9m0 4v13M26 3c-4 2-6 7-6 15h6m0-15v26" />
-                </svg>
-                <span data-i18n="travel.food">Sardinian dishes to try</span>
-              </h3>
-              <ul>
-                <li>
-                  <h4>Fregula con le arselle</h4>
-                  <p data-i18n="travel.fregula">
-                    Tiny pearls of toasted semolina pasta cooked with clams in a rich fish broth.
-                  </p>
-                </li>
-                <li>
-                  <h4>Culurgiones</h4>
-                  <p data-i18n="travel.culurgiones">
-                    Look for the little braid along the edge of each pasta pocket. Inside are potatoes, pecorino and fresh mint.
-                  </p>
-                </li>
-                <li>
-                  <h4>Seadas</h4>
-                  <p data-i18n="travel.seadas">
-                    Save room for a warm, crisp pastry filled with fresh cheese and drizzled with honey.
-                  </p>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <dialog id="gallery" class="gallery" aria-labelledby="gallery-title">
-      <div class="gallery-content">
-        <button id="close-upload" class="close-modal" type="button">
-          <span data-i18n="gallery.close">Close</span> <span aria-hidden="true">×</span>
-        </button>
-        <h2 id="gallery-title" data-i18n="gallery.title">Share your favorite moments</h2>
-        <label for="file-input" class="dropzone" id="dropzone">
-          <input id="file-input" type="file" accept="image/*" multiple />
-          <span data-i18n="gallery.portalHint">Tap to select photos or drag and drop</span>
-        </label>
-        <p class="form-feedback" id="upload-feedback" aria-live="polite"></p>
-        <div id="gallery-grid" class="masonry" aria-live="polite"></div>
       </div>
-    </dialog>
+    </section>
 
-    <script src="assets/vendor/leaflet/leaflet.js"></script>
-    <script src="hotels.js"></script>
-    <script src="assets/js/main.js"></script>
-  </body>
+    <section id="rsvp" class="rsvp section">
+      <div class="section-inner response-grid">
+        <form id="rsvp-form" class="response-form reveal" aria-labelledby="rsvp-title" method="post" novalidate>
+          <h2 id="rsvp-title" data-i18n="rsvp.title">Confirm your attendance</h2>
+          <input name="website" type="text" hidden tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label for="rsvp-name" data-i18n="rsvp.name">First and last name</label>
+          <input id="rsvp-name" name="name" autocomplete="name" maxlength="120" type="text" required />
+
+          <label for="rsvp-attendance" data-i18n="rsvp.attendance">Will you attend?</label>
+          <select id="rsvp-attendance" name="attendance" required>
+            <option value="" data-i18n="rsvp.selectPlaceholder">Select an option</option>
+            <option value="yes" data-i18n="rsvp.yes">Yes, with joy</option>
+            <option value="no" data-i18n="rsvp.no">Sadly, I cannot attend</option>
+          </select>
+
+          <button type="submit" class="wash-button" data-i18n="rsvp.submit">Send RSVP</button>
+          <p class="form-feedback" id="rsvp-feedback" aria-live="polite"></p>
+        </form>
+
+        <form id="dietary-form" class="response-form reveal" aria-labelledby="dietary-title" method="post" novalidate>
+          <h2 id="dietary-title" data-i18n="dietary.title">Food allergies</h2>
+          <input name="website" type="text" hidden tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <label for="dietary-name" data-i18n="rsvp.name">First and last name</label>
+          <input id="dietary-name" name="name" autocomplete="name" maxlength="120" type="text" required />
+
+          <label for="dietary-notes" data-i18n="dietary.notes">Allergens or other dietary needs</label>
+          <textarea id="dietary-notes" name="notes" maxlength="1000" rows="4" aria-describedby="dietary-privacy"
+            required></textarea>
+
+          <small id="dietary-privacy" data-i18n="privateNotes">Allergy information goes to the couple. Share only what
+            is needed for your meal.</small>
+          <button type="submit" class="wash-button" data-i18n="dietary.submit">Send dietary notes</button>
+          <p class="form-feedback" id="dietary-feedback" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="details" class="details section">
+      <div class="section-inner">
+        <p class="eyebrow reveal" data-i18n="details.kicker">Wedding schedule</p>
+        <div class="details-grid">
+          <article class="detail-card reveal">
+            <h2 data-i18n="details.ceremonyTitle">Ceremony</h2>
+            <p class="detail-venue" data-i18n="details.ceremonyVenue">Cagliari Town Hall – Palazzo Civico</p>
+            <p>Via Roma, 145, Cagliari</p>
+            <p class="detail-time" data-i18n="details.ceremonyTime">Starts at 16:00</p>
+            <div class="ceremony-links">
+              <a class="map-link" href="#municipio" data-i18n="details.ceremonyMap">Directions to Town Hall</a>
+              <a class="map-link" target="_blank" rel="noopener noreferrer"
+                href="https://www.google.com/maps/dir/?api=1&amp;destination=Palazzo+Civico%2C+Via+Roma+145%2C+Cagliari%2C+Italy">Google
+                Maps <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <div class="divider-wrap" aria-hidden="true">
+            <img src="assets/images/eucalyptus.webp" width="887" height="1774" alt="" class="divider-sprig" />
+          </div>
+
+          <article class="detail-card reveal">
+            <h2 data-i18n="details.receptionTitle">Reception</h2>
+            <p class="detail-venue">Convento di San Giuseppe</p>
+            <p data-i18n="details.receptionAddress">Via Paracelso, Cagliari (continuation of Via Parigi)</p>
+            <ul class="timeline">
+              <li data-i18n="details.timelineWelcome">18:00 - Welcome to the restaurant</li>
+              <li data-i18n="details.timelineCocktail">19:00 - Cocktail hour in the garden</li>
+              <li data-i18n="details.timelineDinner">20:00 - Dinner and toasts</li>
+            </ul>
+            <a class="map-link"
+              href="https://www.google.com/maps/dir/?api=1&amp;destination=Convento+San+Giuseppe%2C+Via+Paracelso%2C+Cagliari%2C+Italy"
+              target="_blank" rel="noopener noreferrer">
+              <span data-i18n="details.receptionMap">Directions to the reception</span> <span
+                aria-hidden="true">↗</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="celebration section">
+      <div class="watercolor-blot top" aria-hidden="true"></div>
+      <div class="watercolor-blot bottom" aria-hidden="true"></div>
+
+      <div class="section-inner">
+        <section id="dress-code" class="reveal" aria-labelledby="dress-title">
+          <h2 id="dress-title">Dress code</h2>
+          <p data-i18n="dress.intro">Choose something elegant and comfortable enough to dance in. We’d love to see you
+            in soft, light colours and pastels.</p>
+          <div class="palette" aria-hidden="true">
+            <span style="background: #e8adc0"></span>
+            <span style="background: #f3c1b4"></span>
+            <span style="background: #f8d4af"></span>
+            <span style="background: #f8efad"></span>
+            <span style="background: #c3dcbc"></span>
+            <span style="background: #a4d6c6"></span>
+            <span style="background: #9ed5de"></span>
+            <span style="background: #b0cfed"></span>
+            <span style="background: #b6bced"></span>
+            <span style="background: #d7b6df"></span>
+          </div>
+          <p data-i18n="dress.colours">Please avoid black and very bright colours, and save white for the bride!</p>
+          <p data-i18n="dress.shoes">With cobblestones around Town Hall and a garden at the reception, a spare pair of
+            flats or sandals will come in handy.</p>
+        </section>
+        <section id="menu" class="reveal" aria-labelledby="menu-title">
+          <h2 id="menu-title" data-i18n="menu.title">Menu</h2>
+          <p class="menu-status" data-i18n="menu.pending">To be announced</p>
+          <a class="ghost-link" href="#dietary-form">
+            <span data-i18n="menu.dietary">Let us know about any dietary needs</span> <span aria-hidden="true">↑</span>
+          </a>
+        </section>
+      </div>
+    </div>
+
+    <section id="cagliari" class="travel section" aria-labelledby="travel-title">
+      <div class="section-inner">
+        <div class="travel-intro">
+          <header class="travel-heading reveal">
+            <p class="eyebrow" data-i18n="travel.kicker">Explore</p>
+            <h2 id="travel-title">Cagliari</h2>
+            <img src="assets/images/cagliari.webp" width="1774" height="887" alt="" loading="lazy" />
+            <nav class="guide-links" aria-labelledby="travel-title">
+              <a class="ghost-link" href="#arrivi" data-i18n="arrival.title">Getting here</a>
+              <a class="ghost-link" href="#soggiorno" data-i18n="hotel.title">Where to stay</a>
+              <a class="ghost-link" href="#municipio" data-i18n="hall.short">Town Hall</a>
+            </nav>
+          </header>
+
+          <section id="arrivi" class="guide-list reveal" aria-labelledby="arrival-title">
+            <h3>
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M3 19l10-6V5a3 3 0 0 1 6 0v8l10 6v3l-10-3v6l3 3v2l-6-2-6 2v-2l3-3v-6L3 22Z"
+                  transform="rotate(35 16 16)" />
+              </svg>
+              <span id="arrival-title" data-i18n="arrival.title">Getting here</span>
+            </h3>
+            <p data-i18n="arrival.intro">These flights go directly to Cagliari Elmas (CAG). Schedules can change, so
+              check the dates with your airline.</p>
+            <ul>
+              <li>
+                <h4 data-i18n="arrival.rennes">From Rennes or Nantes</h4>
+                <p data-i18n="arrival.train">Take the train to Paris. Allow time to get from the station to Orly or
+                  Beauvais before your flight.</p>
+              </li>
+              <li>
+                <h4 data-i18n="arrival.paris">From Paris</h4>
+                <p data-i18n="arrival.parisFlights">Transavia flies from Orly (ORY) about four times a week and Ryanair
+                  from Beauvais (BVA) about three times a week.</p>
+              </li>
+              <li>
+                <h4 data-i18n="arrival.milan">From Milan</h4>
+                <p data-i18n="arrival.milanFlights">There are daily flights from Malpensa (MXP) with Ryanair and
+                  easyJet. For Linate (LIN), check Aeroitalia’s June schedule.</p>
+              </li>
+              <li>
+                <h4 data-i18n="arrival.rome">From Rome</h4>
+                <p data-i18n="arrival.romeFlights">Ryanair usually flies daily from Ciampino (CIA). If you prefer
+                  Fiumicino (FCO), check which flights are available in June.</p>
+              </li>
+              <li>
+                <h4 data-i18n="arrival.naples">From Naples</h4>
+                <p data-i18n="arrival.naplesOptions">Ryanair flies from Capodichino (NAP) in about 1 hour 15 minutes.
+                  You can also take your car on the overnight ferry with Grimaldi Lines.</p>
+                <p data-i18n="arrival.sailing">The ferry is scheduled to leave Naples on Saturday 19 June at 19:00 and
+                  reach Cagliari on Sunday 20 June at 08:00.</p>
+                <div class="route-links">
+                  <a href="https://www.ryanair.com/gb/en/flights/flights-from-naples-to-cagliari"
+                    data-href-it="https://www.ryanair.com/it/it/flights/voli-da-napoli-a-cagliari" target="_blank"
+                    rel="noopener noreferrer">
+                    <span data-i18n="arrival.flight">Ryanair flights</span> <span aria-hidden="true">↗</span>
+                  </a>
+                  <a href="https://www.grimaldi-lines.com/en/route/naples-cagliari/"
+                    data-href-it="https://www.grimaldi-lines.com/it/rotte/traghetti-napoli-cagliari/" target="_blank"
+                    rel="noopener noreferrer">
+                    <span data-i18n="arrival.ferry">Grimaldi Lines ferries</span> <span aria-hidden="true">↗</span>
+                  </a>
+                </div>
+              </li>
+            </ul>
+          </section>
+        </div>
+        <div class="travel-lists">
+          <section id="soggiorno" class="guide-list reveal" aria-labelledby="hotel-title">
+            <h3>
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M3 6v21m26 0V16a4 4 0 0 0-4-4H14v7M3 19h26M3 23h26" />
+                <circle cx="8.5" cy="14" r="2.7" />
+              </svg>
+              <span id="hotel-title" data-i18n="hotel.title">Where to stay</span>
+            </h3>
+            <p data-i18n="hotel.intro">We recommend a B&amp;B, hotel or apartment in the historic centre. You can walk
+              to the ceremony and explore the cafés, restaurants and shops nearby.</p>
+            <ul>
+              <li>
+                <h4>Marina</h4>
+                <p data-i18n="hotel.marina">Just across from the harbour, a short walk from Town Hall. The streets are
+                  flat and lively, with plenty of traditional trattorias.</p>
+              </li>
+              <li>
+                <h4>Stampace</h4>
+                <p data-i18n="hotel.stampace">One of the oldest neighbourhoods in Cagliari, right in the centre and
+                  close to the main train station.</p>
+              </li>
+              <li>
+                <h4>Villanova</h4>
+                <p data-i18n="hotel.villanova">Follow the quiet pedestrian streets past colourful houses, flower-filled
+                  balconies and little boutiques.</p>
+              </li>
+              <li>
+                <h4>Castello</h4>
+                <p data-i18n="hotel.castello">The hilltop old town has beautiful views. Expect steep streets and plenty
+                  of steps, especially tricky in heels.</p>
+              </li>
+            </ul>
+            <p class="booking-tip" data-i18n="hotel.booking">June marks the start of high season in Sardinia. Book your
+              stay as soon as you know your travel dates for a better choice of places and prices.</p>
+          </section>
+
+          <section id="municipio" class="guide-list reveal" aria-labelledby="hall-title">
+            <h3>
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M2 11l14-8 14 8v2H2Zm2 14h24l2 4H2ZM6 13v12m6-12v12m8-12v12m6-12v12" />
+                <circle cx="16" cy="9" r="1" />
+              </svg>
+              <span id="hall-title" data-i18n="hall.title">Getting to Town Hall</span>
+            </h3>
+            <p data-i18n="hall.intro">The ceremony is at Palazzo Civico, Cagliari’s Town Hall, at Via Roma 145. It faces
+              the harbour on the edge of the Marina district.</p>
+            <ul>
+              <li>
+                <h4 data-i18n="hall.airport">From the airport</h4>
+                <p data-i18n="hall.train">Take the train from Elmas Aeroporto to Cagliari (6–8 minutes). Town Hall is
+                  about a two-minute walk from the main station.</p>
+              </li>
+              <li>
+                <h4 data-i18n="hall.bus">By bus</h4>
+                <p data-i18n="hall.busStops">Take a CTM bus to Piazza Matteotti or Via Roma. Both stops are a short walk
+                  from Town Hall.</p>
+              </li>
+              <li>
+                <h4 data-i18n="hall.car">By car</h4>
+                <p data-i18n="hall.parking">We suggest parking by the harbour or the train station and walking from
+                  there. Parts of the historic centre have restricted traffic zones (ZTL).</p>
+              </li>
+              <li>
+                <h4 data-i18n="hall.walk">On foot</h4>
+                <p data-i18n="hall.walking">From Marina or Stampace, walk towards the harbour and Via Roma. From
+                  Castello, allow a little extra time for the steps downhill.</p>
+              </li>
+            </ul>
+            <div id="town-hall">
+              <a href="https://www.google.com/maps/search/?api=1&amp;query=Palazzo+Civico%2C+Via+Roma+145%2C+Cagliari"
+                target="_blank" rel="noopener noreferrer">Palazzo Civico · Via Roma, 145 <span
+                  aria-hidden="true">↗</span></a>
+            </div>
+          </section>
+        </div>
+        <p id="hotel-intro" data-i18n="hotel.suggestions" hidden>Our hotel suggestions are numbered on the map and in
+          the list below.</p>
+        <div id="hotel-map" class="hotel-map" role="region" aria-labelledby="hall-title" hidden></div>
+        <ol id="hotel-list" class="hotel-list" aria-labelledby="hotel-title" hidden></ol>
+
+        <div class="travel-lists">
+          <div class="guide-list reveal">
+            <h3>
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16 29S6 19 6 12a10 10 0 0 1 20 0c0 7-10 17-10 17Z" />
+                <circle cx="16" cy="12" r="4" />
+              </svg>
+              <span data-i18n="travel.places">Places to see</span>
+            </h3>
+            <ul>
+              <li>
+                <h4>
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=Bastione+di+Saint+Remy%2C+Cagliari%2C+Italy"
+                    target="_blank" rel="noopener noreferrer">Bastione di Saint Remy <span
+                      aria-hidden="true">↗</span></a>
+                </h4>
+                <p data-i18n="travel.bastione">
+                  Wander through the lanes of Castello, then watch the sun set over the rooftops and harbour from the
+                  terrace.
+                </p>
+              </li>
+              <li>
+                <h4>
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=Spiaggia+del+Poetto%2C+Cagliari%2C+Italy"
+                    target="_blank" rel="noopener noreferrer">Spiaggia del Poetto <span aria-hidden="true">↗</span></a>
+                </h4>
+                <p data-i18n="travel.poetto">
+                  Start the day with a swim, then stop for coffee at one of the kiosks along the promenade.
+                </p>
+              </li>
+              <li>
+                <h4>
+                  <a href="https://www.google.com/maps/search/?api=1&amp;query=Parco+Naturale+Molentargius+Saline%2C+Cagliari%2C+Italy"
+                    target="_blank" rel="noopener noreferrer">Parco di Molentargius <span
+                      aria-hidden="true">↗</span></a>
+                </h4>
+                <p data-i18n="travel.molentargius">
+                  Follow the paths along the old salt pans and look for pink flamingos in the shallow water.
+                </p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="guide-list reveal">
+            <h3>
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M5 3v8a5 5 0 0 0 10 0V3m-5 0v9m0 4v13M26 3c-4 2-6 7-6 15h6m0-15v26" />
+              </svg>
+              <span data-i18n="travel.food">Sardinian dishes to try</span>
+            </h3>
+            <ul>
+              <li>
+                <h4>Fregula con le arselle</h4>
+                <p data-i18n="travel.fregula">
+                  Tiny pearls of toasted semolina pasta cooked with clams in a rich fish broth.
+                </p>
+              </li>
+              <li>
+                <h4>Culurgiones</h4>
+                <p data-i18n="travel.culurgiones">
+                  Look for the little braid along the edge of each pasta pocket. Inside are potatoes, pecorino and fresh
+                  mint.
+                </p>
+              </li>
+              <li>
+                <h4>Seadas</h4>
+                <p data-i18n="travel.seadas">
+                  Save room for a warm, crisp pastry filled with fresh cheese and drizzled with honey.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contatti" class="contacts" aria-labelledby="contacts-title">
+    <h2 id="contacts-title" data-i18n="contacts.title">Emergency contacts</h2>
+    <div class="contact-list">
+      <section aria-labelledby="antonio">
+        <h3 id="antonio">Antonio</h3>
+        <a href="tel:+393279871568"><span data-i18n="contacts.italy">Italy</span> +39 327 987 1568</a>
+        <a href="tel:+33767541499"><span data-i18n="contacts.france">France</span> +33 7 67 54 14 99</a>
+      </section>
+      <img src="assets/images/eucalyptus.webp" width="887" height="1774" alt="" class="divider-sprig" />
+      <section aria-labelledby="eleonora">
+        <h3 id="eleonora">Eleonora</h3>
+        <a href="tel:+393343725934"><span data-i18n="contacts.italy">Italy</span> +39 334 372 5934</a>
+        <a href="tel:+33762704222"><span data-i18n="contacts.france">France</span> +33 7 62 70 42 22</a>
+      </section>
+    </div>
+  </footer>
+
+  <dialog id="gallery" class="gallery" aria-labelledby="gallery-title" aria-describedby="gallery-notice">
+    <div class="gallery-content">
+      <button id="close-upload" class="close-modal" type="button">
+        <span data-i18n="gallery.close">Close</span> <span aria-hidden="true">×</span>
+      </button>
+      <svg viewBox="0 0 48 48" width="48" height="48" stroke="currentColor" stroke-width="1.7" fill="none"
+        stroke-linejoin="round" aria-hidden="true">
+        <path d="M7 14h7l4-6h12l4 6h7a4 4 0 0 1 4 4v18a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4Z" />
+        <path d="M24 34c-2-2-9-6-9-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 5-7 9-9 11Z" />
+        <circle cx="39" cy="20" r="1" />
+      </svg>
+      <h2 id="gallery-title" data-i18n="gallery.title">Wedding photos</h2>
+      <p id="gallery-notice" data-i18n="gallery.notice">Photo uploads aren’t available yet. During the ceremony, you’ll
+        be able to share your photos with us here.</p>
+    </div>
+  </dialog>
+
+  <script src="assets/vendor/leaflet/leaflet.js"></script>
+  <script src="hotels.js"></script>
+  <script src="matrimonio-drive/sito/config.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+
 </html>
