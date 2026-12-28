@@ -50,8 +50,13 @@ function preparaFoglio() {
 }
 
 function risposta_(status) {
-  return ContentService.createTextOutput(JSON.stringify({ status }))
+  return ContentService.createTextOutput(JSON.stringify({ status, version: 2 }))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+// Aprendo il link /exec si verifica la versione pubblicata senza accedere al foglio.
+function doGet() {
+  return risposta_('ready');
 }
 
 function testo_(value, max) {
@@ -62,49 +67,105 @@ function leggiInvio_(raw) {
   if (typeof raw !== 'string' || raw.length > 8192) return null;
   let input;
   try { input = JSON.parse(raw); } catch (_) { return null; }
+  // Accettiamo anche i moduli precedenti, che inviano i campi direttamente.
+  if (input && input.version === 2) input = input.submission;
   if (!input || input.website || !['rsvp', 'dietary'].includes(input.type)) return null;
   const nome = testo_(input.name, 120);
   if (!nome) return null;
+  const scheda = SCHEDE[input.type].titolo;
   if (input.type === 'rsvp') {
     if (!['yes', 'no'].includes(input.attendance)) return null;
-    return { intervallo: "'Conferme'!A:C", valori: [nome, input.attendance === 'yes' ? 'Sì' : 'No'] };
+    return { scheda, nome, risposta: input.attendance === 'yes' ? 'Sì' : 'No' };
   }
   const note = testo_(input.notes, 1000);
-  return note ? { intervallo: "'Allergie'!A:C", valori: [nome, note] } : null;
+  return note ? { scheda, nome, risposta: note } : null;
 }
 
 // Limite globale per minuto. Il contatore non contiene dati personali.
 function consentiInvio_(props) {
-  const lock = LockService.getScriptLock();
-  if (!lock.tryLock(3000)) return false;
-  try {
-    const minuto = Math.floor(Date.now() / 60000);
-    const ultimo = JSON.parse(props.getProperty('FREQUENZA') || '{}');
-    const numero = ultimo.minuto === minuto ? ultimo.numero + 1 : 1;
-    if (numero > LIMITE_AL_MINUTO) return false;
-    props.setProperty('FREQUENZA', JSON.stringify({ minuto, numero }));
+  const minuto = Math.floor(Date.now() / 60000);
+  const ultimo = JSON.parse(props.getProperty('FREQUENZA') || '{}');
+  const numero = ultimo.minuto === minuto ? ultimo.numero + 1 : 1;
+  if (numero > LIMITE_AL_MINUTO) return false;
+  props.setProperty('FREQUENZA', JSON.stringify({ minuto, numero }));
+  return true;
+}
+
+function chiaveNome_(nome) {
+  return String(nome || '').normalize('NFC').trim().toLowerCase().replace(/\s+/g, ' ');
+}
+
+// Usiamo il confronto più ampio solo per chiedere una verifica, mai per sovrascrivere.
+function partiNome_(chiave) {
+  return chiave.normalize('NFD').replace(/\p{M}/gu, '').replace(/['’ʼ.-]/g, '')
+    .match(/[\p{L}\p{N}]+/gu) || [];
+}
+
+function nomeParziale_(breve, completo) {
+  if (!breve.length || breve.length > completo.length) return false;
+  // Cerca prima le parole più lunghe, così un'iniziale non prende il posto di un nome.
+  const disponibili = completo.slice();
+  const ordinate = breve.slice().sort((a, b) => b.length - a.length);
+  return ordinate.every(parte => {
+    const indice = disponibili.findIndex(parola => parola.startsWith(parte));
+    if (indice < 0) return false;
+    disponibili.splice(indice, 1);
     return true;
-  } finally {
-    lock.releaseLock();
+  });
+}
+
+function salvaInvio_(id, invio) {
+  const chiave = chiaveNome_(invio.nome);
+  const nome = partiNome_(chiave);
+  const parole = nome.filter(parte => /\p{L}/u.test(parte) && !/^[a-z]$/.test(parte));
+  if (parole.length < 2) return 'fullName';
+
+  const foglio = "'" + invio.scheda + "'!";
+  const righe = Sheets.Spreadsheets.Values.get(id, foglio + 'B2:B').values || [];
+  const esatte = [];
+  let parziale = false;
+  righe.forEach(([valore], i) => {
+    const salvato = chiaveNome_(valore);
+    if (salvato === chiave) {
+      esatte.push(i + 2);
+    } else if (salvato && !parziale) {
+      const parti = partiNome_(salvato);
+      parziale = parti.join('') === nome.join('') ||
+        nomeParziale_(parti, nome) || nomeParziale_(nome, parti);
+    }
+  });
+
+  if (esatte.length > 1 || (!esatte.length && parziale)) return 'checkName';
+  const riga = esatte[0];
+  const ora = Utilities.formatDate(new Date(), 'Europe/Rome', 'yyyy-MM-dd HH:mm:ss');
+  const dati = { values: [[ora, invio.nome, invio.risposta]] };
+  // RAW conserva anche le risposte che iniziano con "=" come testo.
+  if (riga) {
+    const esito = Sheets.Spreadsheets.Values.update(
+      dati, id, foglio + 'A' + riga + ':C' + riga, { valueInputOption: 'RAW' }
+    );
+    return esito.updatedRows === 1 ? 'ok' : 'unavailable';
   }
+  const esito = Sheets.Spreadsheets.Values.append(
+    dati, id, foglio + 'A:C', { valueInputOption: 'RAW', insertDataOption: 'INSERT_ROWS' }
+  );
+  return esito.updates && esito.updates.updatedRows === 1 ? 'ok' : 'unavailable';
 }
 
 function doPost(e) {
+  const lock = LockService.getScriptLock();
   try {
     const invio = leggiInvio_(e && e.postData && e.postData.contents);
     if (!invio) return risposta_('invalid');
     const props = PropertiesService.getScriptProperties();
     const id = props.getProperty('RISPOSTE_ID');
     if (!id) return risposta_('unavailable');
-    if (!consentiInvio_(props)) return risposta_('limit');
-    const ora = Utilities.formatDate(new Date(), 'Europe/Rome', 'yyyy-MM-dd HH:mm:ss');
-    // RAW conserva anche le risposte che iniziano con "=" come testo.
-    const esito = Sheets.Spreadsheets.Values.append(
-      { values: [[ora, ...invio.valori]] }, id, invio.intervallo,
-      { valueInputOption: 'RAW', insertDataOption: 'INSERT_ROWS' }
-    );
-    return risposta_(esito.updates && esito.updates.updatedRows === 1 ? 'ok' : 'unavailable');
+    // Due invii simultanei devono leggere e scrivere il foglio uno alla volta.
+    if (!lock.tryLock(10000) || !consentiInvio_(props)) return risposta_('limit');
+    return risposta_(salvaInvio_(id, invio));
   } catch (_) {
     return risposta_('unavailable');
+  } finally {
+    if (lock.hasLock()) lock.releaseLock();
   }
 }

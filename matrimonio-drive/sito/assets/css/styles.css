@@ -407,12 +407,15 @@ select:focus-visible,
   color: var(--olive-700);
 }
 
-#rsvp-attendance {
-  margin-bottom: var(--space-3);
+.response-form small {
+  padding-top: var(--space-1);
+}
+
+#rsvp-form small {
+  margin-top: auto;
 }
 
 #rsvp-form .wash-button {
-  margin-top: auto;
   background: var(--olive-700);
   color: #fff;
 }

@@ -71,6 +71,7 @@
             <option value="no" data-i18n="rsvp.no">Sadly, I cannot attend</option>
           </select>
 
+          <small data-i18n="rsvp.edit">To change your reply, submit the form again with the same first and last name.</small>
           <button type="submit" class="wash-button" data-i18n="rsvp.submit">Send RSVP</button>
           <p class="form-feedback" id="rsvp-feedback" aria-live="polite"></p>
         </form>
@@ -85,8 +86,8 @@
           <textarea id="dietary-notes" name="notes" maxlength="1000" rows="4" aria-describedby="dietary-privacy"
             required></textarea>
 
-          <small id="dietary-privacy" data-i18n="privateNotes">Allergy information goes to the couple. Share only what
-            is needed for your meal.</small>
+          <small id="dietary-privacy" data-i18n="privateNotes">Only the couple will receive your note. Each new note
+            replaces the previous one, so include all your dietary needs each time.</small>
           <button type="submit" class="wash-button" data-i18n="dietary.submit">Send dietary notes</button>
           <p class="form-feedback" id="dietary-feedback" aria-live="polite"></p>
         </form>

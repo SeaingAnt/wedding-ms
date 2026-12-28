@@ -48,6 +48,7 @@ const dictionary = {
     "rsvp.selectPlaceholder": "Seleziona un'opzione",
     "rsvp.yes": "Sì, con gioia",
     "rsvp.no": "Con dispiacere non potrò esserci",
+    "rsvp.edit": "Per cambiare la tua risposta, invia di nuovo il modulo con lo stesso nome e cognome.",
     "rsvp.submit": "Invia risposta",
 
     "travel.kicker": "Esplora",
@@ -97,9 +98,12 @@ const dictionary = {
     "travel.fregula": "Piccole sfere di semola tostata, cotte nel brodo di pesce con le arselle.",
     "travel.culurgiones": "Li riconosci dalla chiusura a spiga. Il ripieno è di patate, pecorino e menta fresca.",
     "travel.seadas": "Lascia un po’ di spazio per una seada calda, con la sfoglia croccante, il cuore di formaggio fresco e un filo di miele.",
-    privateNotes: "Solo gli sposi riceveranno questa segnalazione. Indica solo ciò che serve per il pasto.",
+    privateNotes: "Solo gli sposi riceveranno questa segnalazione. Ogni invio sostituisce il precedente, quindi indica ogni volta tutte le tue esigenze alimentari.",
     absent: "Invio non ancora attivo. Contatta gli sposi.",
+    outdated: "La risposta non è stata salvata. Avvisa gli sposi che il modulo deve essere aggiornato.",
     invalid: "Controlla i campi del modulo.",
+    fullName: "Inserisci nome e cognome per esteso.",
+    checkName: "Non abbiamo salvato la risposta. Controlla il nome e il cognome. Se sono corretti, contatta gli sposi.",
     limit: "Ci sono molti invii in questo momento. Riprova tra un minuto.",
     unavailable: "Invio non confermato. Verifica con gli sposi prima di riprovare.",
     pending: "Invio in corso…",
@@ -151,6 +155,7 @@ const dictionary = {
     "rsvp.selectPlaceholder": "Select an option",
     "rsvp.yes": "Yes, with joy",
     "rsvp.no": "Sadly, I cannot attend",
+    "rsvp.edit": "To change your reply, submit the form again with the same first and last name.",
     "rsvp.submit": "Send RSVP",
 
     "travel.kicker": "Explore",
@@ -200,9 +205,12 @@ const dictionary = {
     "travel.fregula": "Tiny pearls of toasted semolina pasta cooked with clams in a rich fish broth.",
     "travel.culurgiones": "Look for the little braid along the edge of each pasta pocket. Inside are potatoes, pecorino and fresh mint.",
     "travel.seadas": "Save room for a warm, crisp pastry filled with fresh cheese and drizzled with honey.",
-    privateNotes: "Only the couple will receive this information. Share only what is needed for your meal.",
+    privateNotes: "Only the couple will receive your note. Each new note replaces the previous one, so include all your dietary needs each time.",
     absent: "Submissions are not open yet. Please contact the couple.",
+    outdated: "Your reply wasn’t saved. Please let the couple know the form needs updating.",
     invalid: "Please check your entries.",
+    fullName: "Please enter your full first and last name.",
+    checkName: "We couldn’t save your reply. Check your first and last name. If they’re correct, please contact the couple.",
     limit: "We are receiving a lot of replies. Please try again in a minute.",
     unavailable: "Delivery could not be confirmed. Please check with the couple before trying again.",
     pending: "Sending…",
@@ -211,8 +219,9 @@ const dictionary = {
   },
 };
 
-function setFeedback(node, message, mode) {
-  node.textContent = message;
+function setFeedback(node, key, mode) {
+  node.dataset.i18n = key;
+  node.textContent = dictionary[state.lang][key];
   node.classList.remove("error", "success");
   node.classList.add(mode);
 }
@@ -398,10 +407,6 @@ function renderHotelMap(locations) {
   });
 }
 
-function message(key) {
-  return dictionary[state.lang][key] || dictionary[state.lang].unavailable;
-}
-
 async function submitResponse(payload) {
   if (!/^https:\/\/script\.google\.com\/macros\/s\/[a-zA-Z0-9_-]+\/exec$/.test(WEDDING_ENDPOINT)) {
     throw new Error('absent');
@@ -416,20 +421,21 @@ async function submitResponse(payload) {
       redirect: 'follow',
       referrerPolicy: 'no-referrer',
       signal: controller.signal,
-      body: JSON.stringify(payload),
+      // Older scripts reject this format instead of appending a duplicate row.
+      body: JSON.stringify({ version: 2, submission: payload }),
     });
     if (!response.ok) throw new Error('unavailable');
     const reply = await response.json();
-    if (reply.status !== 'ok') {
-      throw new Error(['invalid','limit'].includes(reply.status) ? reply.status : 'unavailable');
-    }
+    if (reply.status === 'invalid' && !reply.version) throw new Error('outdated');
+    if (reply.status !== 'ok') throw new Error(reply.status);
   } finally {
     clearTimeout(timer);
   }
 }
 
-function failure(error) {
-  return message(['absent','invalid','limit'].includes(error.message) ? error.message : 'unavailable');
+function failureKey(error) {
+  const known = ['absent', 'outdated', 'invalid', 'fullName', 'checkName', 'limit'];
+  return known.includes(error.message) ? error.message : 'unavailable';
 }
 
 function setupForms() {
@@ -442,17 +448,17 @@ function setupForms() {
       if (button.disabled || !form.reportValidity()) return;
       const fields = Object.fromEntries(new FormData(form));
       if (!fields.name.trim() || (type === 'dietary' && !fields.notes.trim())) {
-        setFeedback(feedback, message('invalid'), 'error');
+        setFeedback(feedback, 'invalid', 'error');
         return;
       }
       button.disabled = true;
-      setFeedback(feedback, message('pending'), 'success');
+      setFeedback(feedback, 'pending', 'success');
       try {
         await submitResponse({type, ...fields});
-        setFeedback(feedback, message(type + 'Sent'), 'success');
+        setFeedback(feedback, type + 'Sent', 'success');
         form.reset();
       } catch (error) {
-        setFeedback(feedback, failure(error), 'error');
+        setFeedback(feedback, failureKey(error), 'error');
       } finally {
         button.disabled = false;
       }
